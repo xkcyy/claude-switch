@@ -15,8 +15,18 @@
 
 ## 安装
 
+### 方式 1：从 GitHub 直接安装（推荐）
+
 ```bash
-npm install -g claude-switcher
+npm install -g https://github.com/xkcyy/claude-switcher.git
+```
+
+### 方式 2：克隆后本地安装
+
+```bash
+git clone https://github.com/xkcyy/claude-switcher.git
+cd claude-switcher
+npm install -g .
 ```
 
 **前置要求**：需要先安装 [Claude Code](https://github.com/anthropics/claude-code)
