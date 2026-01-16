@@ -1,0 +1,38 @@
+{
+  "name": "claude-switcher",
+  "version": "1.0.0",
+  "description": "Claude Code 多配置切换工具 - 快速在不同模型供应商和 API 配置间切换",
+  "main": "cli.js",
+  "bin": {
+    "claude-switch": "./cli.js"
+  },
+  "scripts": {
+    "test": "node cli.js list"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-ai",
+    "switch",
+    "config",
+    "multi-config",
+    "anthropic"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "inquirer": "^9.2.12",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "cli.js",
+    "lib/",
+    "templates/",
+    "README.md"
+  ]
+}
