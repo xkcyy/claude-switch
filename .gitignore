@@ -7,10 +7,14 @@ yarn.lock
 .claude-switch/
 config.json
 
+# Claude Code skills (not part of the project)
+.claude/
+.cursor/
+.ai/
+.specify/
+
 # Test exports
-*.json
-!config.example.json
-!package.json
+export-*.json
 
 # OS files
 .DS_Store
