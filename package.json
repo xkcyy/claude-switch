@@ -2,6 +2,7 @@
   "name": "claude-switcher",
   "version": "1.0.0",
   "description": "Claude Code 多配置切换工具 - 快速在不同模型供应商和 API 配置间切换",
+  "type": "module",
   "main": "cli.js",
   "bin": {
     "claude-switch": "./cli.js"
@@ -18,8 +19,16 @@
     "multi-config",
     "anthropic"
   ],
-  "author": "",
+  "author": "xkcyy",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xkcyy/claude-switch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xkcyy/claude-switch/issues"
+  },
+  "homepage": "https://github.com/xkcyy/claude-switch#readme",
   "dependencies": {
     "commander": "^11.1.0",
     "inquirer": "^9.2.12",
@@ -32,7 +41,8 @@
   "files": [
     "cli.js",
     "lib/",
-    "templates/",
+    "config.example.json",
+    "LICENSE",
     "README.md"
   ]
 }

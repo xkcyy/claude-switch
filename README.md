@@ -18,14 +18,14 @@
 ### 方式 1：从 GitHub 直接安装（推荐）
 
 ```bash
-npm install -g https://github.com/xkcyy/claude-switcher.git
+npm install -g https://github.com/xkcyy/claude-switch.git
 ```
 
 ### 方式 2：克隆后本地安装
 
 ```bash
-git clone https://github.com/xkcyy/claude-switcher.git
-cd claude-switcher
+git clone https://github.com/xkcyy/claude-switch.git
+cd claude-switch
 npm install -g .
 ```
 

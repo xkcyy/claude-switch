@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-const { program } = require('commander');
-const inquirer = require('inquirer');
-const chalk = require('chalk');
-const ora = require('ora');
-const fs = require('fs');
-const path = require('path');
+import { program } from 'commander';
+import inquirer from 'inquirer';
+import chalk from 'chalk';
+import ora from 'ora';
+import fs from 'fs';
+import path from 'path';
 
-const {
+import {
   listProfiles,
   getProfile,
   saveProfile,
@@ -17,20 +17,20 @@ const {
   exportConfig,
   importConfig,
   getConfigPath
-} = require('./lib/config-manager');
+} from './lib/config-manager.js';
 
-const {
+import {
   generateScript,
   removeScript,
   generateScripts,
   scriptExists
-} = require('./lib/script-generator');
+} from './lib/script-generator.js';
 
 // ASCII Art logo
 const logo = `
     ___      _                 __
    /   |____(_)   _____  _____/ /_
-  / /| |___ / / | / / _ \\/ ___/ __/
+  / /| |___ / / | / / _ \/ ___/ __/
  / ___ | / / /| |/ /  __/ /  / /_
 /_/  |_/_/_/ |___/\\___/_/   \\__/
 
@@ -467,29 +467,30 @@ program
   .command('regenerate')
   .description('重新生成所有启动脚本')
   .action(() => {
-    const { readConfig } = require('./lib/config-manager');
-    const config = readConfig();
-    const profiles = config.profiles || {};
+    import('./lib/config-manager.js').then(({ readConfig }) => {
+      const config = readConfig();
+      const profiles = config.profiles || {};
 
-    if (Object.keys(profiles).length === 0) {
-      warn('暂无配置');
-      return;
-    }
+      if (Object.keys(profiles).length === 0) {
+        warn('暂无配置');
+        return;
+      }
 
-    const spinner = ora('正在重新生成启动脚本...').start();
-    const results = generateScripts(profiles);
+      const spinner = ora('正在重新生成启动脚本...').start();
+      const results = generateScripts(profiles);
 
-    const successCount = results.filter(r => r.success).length;
-    const failCount = results.filter(r => !r.success).length;
+      const successCount = results.filter(r => r.success).length;
+      const failCount = results.filter(r => !r.success).length;
 
-    if (failCount === 0) {
-      spinner.succeed(`已重新生成 ${successCount} 个启动脚本`);
-    } else {
-      spinner.warn(`已生成 ${successCount} 个脚本，${failCount} 个失败`);
-      results.filter(r => !r.success).forEach(r => {
-        console.log(chalk.red(`  - ${r.name}: ${r.error}`));
-      });
-    }
+      if (failCount === 0) {
+        spinner.succeed(`已重新生成 ${successCount} 个启动脚本`);
+      } else {
+        spinner.warn(`已生成 ${successCount} 个脚本，${failCount} 个失败`);
+        results.filter(r => !r.success).forEach(r => {
+          console.log(chalk.red(`  - ${r.name}: ${r.error}`));
+        });
+      }
+    });
   });
 
 // export 命令
